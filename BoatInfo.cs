@@ -39,6 +39,11 @@ namespace SailInfo
             {
                 text += $"{Mathf.Round(WindForce())} kts ";
             }
+            else if (SailInfoMain.windSpeedConfig.Value == WindSpeedType.NauticalMilesPerHour)
+            { // ↓↓ magic number to convert chiplog knots into timescale-adjusted nm/h
+                float timeMultiplier = 80.36f * Sun.sun.initialTimescale;
+                text += $"{Mathf.Round(WindForce() * timeMultiplier)} nmi/h ";
+            }
 
             //Wind Direction Absolute
             if (SailInfoMain.windDirectionConfig.Value == HeadingType.Cardinal)
@@ -160,8 +165,8 @@ namespace SailInfo
             return description;
         }
         private float WindForce()
-        {
-            return GetApparentWind().magnitude;
+        { // calculates wind speed in knots
+            return GetApparentWind().magnitude * 1.94384f;
         }
         private Vector3 GetApparentWind()
         {
