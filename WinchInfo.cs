@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using OculusSampleFramework;
+using System.Text;
 using UnityEngine;
 
 namespace SailInfo
@@ -41,6 +42,17 @@ namespace SailInfo
             }
             return angle;
         }
+        private float AnchorTension(Anchor anchor)
+        {   //calculates the angle of the anchor rope
+            float tension = 0f;
+            if (rope is RopeControllerAnchor anchorRope)
+            {
+                var joint = anchorRope.joint;
+                tension = anchor.IsSet() ? 100 * (joint.currentForce.magnitude / anchor.unsetForce) : 0f;
+            }
+            return tension;
+        }
+
         public virtual string WinchHUD()
         {   //possibly useful ASCII characters: ████░░░░░░ ████▒▒▒▒ ■□□□□ ▄▄▄... ▀▀    ═══───
             //this adds the bar, but it's also what calls most of the other stuff
@@ -52,22 +64,29 @@ namespace SailInfo
                 float yardsOut = amount * anchorRope.maxLength;
                 if (yardsOut > 0.05f)
                 {
-                    if (SailInfoMain.winchesAnchorAngleConfig.Value == ColorCoding.ColorCoded)
-                    {
-                        float angleToBoat = AnchorAngle();
-                        if (angleToBoat > 50f)
-                        {   //positive angle means right, so green color.
-                            description += $"<color=#113905>{Mathf.Round(angleToBoat)}°</color>";
-                        }
-                        else
-                        {
-                            description += $"<color=#7C0000>{Mathf.Round(angleToBoat)}°</color>";
-                        }
-                    }
-                    else if (SailInfoMain.winchesAnchorAngleConfig.Value == ColorCoding.Plain)
+                    if (SailInfoMain.winchesAnchorAngleConfig.Value)
                     {
                         description += $"{Mathf.Round(AnchorAngle())}°";
                     }
+                    if (SailInfoMain.winchesAnchorTensionConfig.Value != ColorCoding.None)
+                    {
+                        description += " ";
+                        Anchor anchor = anchorRope.joint.GetComponent<Anchor>();
+
+                        float tension = AnchorTension(anchor);
+                        if (SailInfoMain.winchesAnchorTensionConfig.Value == ColorCoding.ColorCoded)
+                        {
+                            string color = anchor.IsSet() ? "7C0000" : tension > 90 ? "741C00" : "113905";
+
+                            description += $"<color=#{color}>{Mathf.Round(tension)}%</color>";
+                        }
+                        else
+                        {
+                            description += $"{Mathf.Round(tension)}%";
+                        }
+
+                    }
+
                 }
                 if (SailInfoMain.winchesOutConfig2.Value == WinchOutTypeLinear.Absolute)
                 {   //X° out (0° - maxAngle°)

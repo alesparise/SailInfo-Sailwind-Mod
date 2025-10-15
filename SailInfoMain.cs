@@ -40,7 +40,8 @@ namespace SailInfo
         public static ConfigEntry<bool> winchesInfoConfig;      //Disables the winches things entirely.
         public static ConfigEntry<bool> rudderHUDConfig;        //Disables the rudder HUD entirely.
                                                                 //winches stuff
-        public static ConfigEntry<ColorCoding> winchesAnchorAngleConfig;
+        public static ConfigEntry<bool> winchesAnchorAngleConfig;
+        public static ConfigEntry<ColorCoding> winchesAnchorTensionConfig;
         public static ConfigEntry<WinchOutType> winchesOutConfig;
         public static ConfigEntry<WinchOutTypeLinear> winchesOutConfig2;
         public static ConfigEntry<bool> winchesBarConfig;
@@ -91,7 +92,8 @@ namespace SailInfo
             sailNameConfig = Config.Bind("B) Winches Display: 2. Sail Names", "sailName", SailNameType.None, "Shows the name of the sail attached to the winch currently looked at.\nStandard: Exact sail name (e.g. \"brig square 9yd\").\nHistorical: Traditional names based on mast and position (e.g. \"Mizzen T'Gallant\").\nSimple Positional: Uses simple prefixes for sail names (Bottom, Middle, Top, Highest) followed by sail type (Square, Gaff, Lateen, etc.).");
             coloredWinchesConfig = Config.Bind("B) Winches Display: 2. Sail Names", "coloredWinches", false, "Colors all the winches attached to a single sail of the same color, making it easier to identify. Change to true to enable.");
             // anchor information
-            winchesAnchorAngleConfig = Config.Bind("B) Winches Display: 3. Anchor Information", "anchorAngle", ColorCoding.ColorCoded, "Shows angle between anchor and pulley when looking at winch. Set to false to disable.");
+            winchesAnchorAngleConfig = Config.Bind("B) Winches Display: 3. Anchor Information", "anchorAngle", false, "Shows angle between anchor and pulley when looking at winch. Set to false to disable.");
+            winchesAnchorTensionConfig = Config.Bind("B) Winches Display: 3. Anchor Information", "anchorTension", ColorCoding.ColorCoded, "Shows tension % of anchor holding power when looking at winch. Set to None to disable.");
             winchesOutConfig2 = Config.Bind("B) Winches Display: 3. Anchor Information", "anchorOutText", WinchOutTypeLinear.Absolute, "Shows 'X out' when looking at winches.\nPercent: 0 means the winch is fully tightened in, 100 means it's fully released.\nReplaces the 'X out' text with the amount of rope out, e.g. '45 yds out'.");
 
             //HUD (all information displayed on the rudder when looking at it)
