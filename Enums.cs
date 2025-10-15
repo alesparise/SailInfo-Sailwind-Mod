@@ -30,6 +30,7 @@ namespace SailInfo
         None = 0,
         Beaufort = 1,
         Knots = 2,
+        NauticalMilesPerHour = 3,
     }
     public enum WinchOutType
     {
